@@ -1,230 +1,338 @@
-# AM ArtAcademia — Final Release (Phase 6)
+<p align="center">
+  <img src="frontend/public/social/og-image.png" alt="AM ArtAcademia — The Paper and Ink Studio" width="100%" />
+</p>
 
-A hand-crafted creative playground built around **The Paper-and-Ink Studio** design direction. This final release retains the Phase 1–5 modules and adds release engineering, security hardening, automated quality checks, browser tests, accessibility smoke checks, performance budgets and Docker deployment.
+<h1 align="center">AM ArtAcademia</h1>
 
-## Phase 1 foundation (retained)
+<p align="center">
+  <strong>Draw · Colour · Learn · Play · Create</strong><br />
+  A creative digital studio for drawing, colouring, learning art, playing creative games and exploring 3D.
+</p>
 
-- npm workspaces monorepo: `frontend`, `backend`, and `shared`
-- Next.js App Router + TypeScript frontend
-- Express REST API under `/api/v1`
-- Shared Zod schemas and account types
-- Hand-built AM brushstroke logo lockups, seven illustrated module emblems, and favicon/PWA/social assets
-- 200+ consistent, rounded-terminal SVG icons generated from the Lucide icon family
-- Paper / Night Studio CSS and Tailwind design tokens, self-hosted Fraunces, DM Sans, and Hind Siliguri fonts
-- Responsive navigation, redesigned landing page, and lazy 3D palette showcase
-- Bengali-first / English language switch for the Phase 1 shell, landing page, and account area
-- Paper / Night theme switch, persisted locally and in the signed-in profile
-- Register, login, refresh, logout, current-user profile, and profile preference updates
-- MongoDB/Mongoose user storage, bcrypt password hashing, httpOnly access/refresh cookies, refresh-token rotation, Zod validation, origin checks, Helmet, and auth rate limiting
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs" alt="Next.js 15" />
+  <img src="https://img.shields.io/badge/React-19-149ECA?logo=react" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Node.js-22+-339933?logo=nodedotjs" alt="Node.js 22+" />
+  <img src="https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb" alt="MongoDB" />
+</p>
 
-Existing V6 routes for Drawing Studio, Coloring Book, Gaming Zone, Art Academy, 3D Mini Studios, Admin, saved projects, and image upload are retained. The original two games remain available, and Phase 5 adds a separate 25-challenge Creative Arcade with interactive rounds.
+<p align="center">
+  <a href="#website-screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#project-structure">Project structure</a> ·
+  <a href="docs/TECHNICAL-README.md">Technical documentation</a>
+</p>
 
-## Phase 2 scope — Drawing Studio core
+---
 
-The Drawing Studio is now upgraded from the original single-brush canvas into a layer-aware art workspace:
+## About the project
 
-- Exactly 10 pencil tools, 20 brush tools, 12 marker tools, 32 watercolor tools, 30 vector shapes, and 5 gradient types; every tool has its own preview thumbnail
-- Each tool has a distinct renderer algorithm or a distinct parameter configuration in `frontend/lib/drawing/tool-registry.ts`
-- Canvas rendering with pointer coalescing, pressure input, smoothing/stabilizer, and touch-friendly controls
-- Layer stack with add, select, hide/show, rename, delete, and per-layer vector shapes
-- Eraser modes (soft, hard, pixel), tolerance-based flood fill, eyedropper, and gradient drag
-- Text placement with Bangla/English fonts, weight and alignment; recolorable SVG icon stamps and emoji stamps
-- Color picker with HEX/RGB/HSL readouts, saved swatches, and a five-color image palette sampler
-- 3D brush emboss/shadow/highlight and 3D lit/shaded color mode
-- Undo/redo history, IndexedDB autosave, and previous-session recovery
-- Five gradient modes with a visual middle-stop editor; PNG, JPG, WebP, SVG and A4 PDF export; SVG keeps vector shape objects as SVG paths and embeds raster paint layers
-- Fullscreen mode, keyboard shortcuts, and a Ctrl+K command palette
-- Responsive Paper-and-Ink styling for desktop and mobile layouts
+**AM ArtAcademia** is designed around the **Paper-and-Ink Studio** concept: warm paper colours, pigment-inspired accents, expressive typography and a matching Night Studio theme.
 
-## Requirements
+The project is organised as a TypeScript monorepo:
 
-- Node.js 22 LTS or newer
-- npm 10 or newer
-- MongoDB Community Server running locally, or a MongoDB Atlas connection string
+- **Frontend:** Next.js App Router, React, Tailwind CSS and React Three Fiber.
+- **Backend:** Node.js, Express, REST API and Socket.IO.
+- **Data:** MongoDB/Mongoose, with optional Redis and Cloudinary integrations.
+- **Shared:** Common TypeScript types and Zod schemas.
 
-Docker is not required for this phase.
+> **Screenshot gallery:** The images below are screenshot slots so the GitHub page is ready for your real website captures. Replace each PNG in `docs/screenshots/` with your own screenshot using the same filename. The README gallery will update automatically.
 
-## Windows setup
+# Website screenshots
 
-1. Extract the ZIP.
-2. Open the project root folder (the folder containing this `README.md`) in VS Code.
-3. Copy `.env.example` to `.env` in the project root. The included values are development-only; replace both JWT secrets with separate random values before deployment.
-4. Make sure MongoDB is running and that `MONGODB_URI` points to it.
-5. Open PowerShell in the project root and run:
+## 1. Homepage
 
-   ```powershell
-   npm install
-   npm run icons:build
-   npm run build --workspace @am/shared
-   npm run dev
-   ```
+<p align="center"><img src="docs/screenshots/01-home-hero.png" alt="Homepage hero screenshot slot" width="100%" /></p>
+<p align="center"><img src="docs/screenshots/02-home-full-page.png" alt="Full homepage screenshot slot" width="100%" /></p>
 
-6. Open `http://localhost:3000`.
+## 2. Navigation and responsive layout
 
-The frontend runs on port `3000`; the Express API runs on port `4000`. The frontend proxies `/api/v1/*` to Express so browser requests and httpOnly cookies remain same-origin.
+| Desktop navigation | Mobile navigation |
+|---|---|
+| <img src="docs/screenshots/03-navigation-desktop.png" alt="Desktop navigation screenshot slot" width="100%" /> | <img src="docs/screenshots/04-navigation-mobile.png" alt="Mobile navigation screenshot slot" width="100%" /> |
 
-### Quick start scripts
+## 3. Drawing Studio
 
-- `SETUP-WINDOWS.bat` — copies `.env.example` if needed, installs packages, generates the icon sprite, and builds the shared package.
-- `START-DEV-WINDOWS.bat` — starts the frontend and backend together.
+<p align="center"><img src="docs/screenshots/05-drawing-studio.png" alt="Drawing Studio screenshot slot" width="100%" /></p>
 
-## Useful commands
+## 4. Coloring Book
+
+| Coloring Book workspace | Pigment palette and custom colour |
+|---|---|
+| <img src="docs/screenshots/06-coloring-book.png" alt="Coloring Book screenshot slot" width="100%" /> | <img src="docs/screenshots/07-coloring-palette.png" alt="Coloring palette screenshot slot" width="100%" /> |
+
+## 5. Gaming Zone and Creative Arcade
+
+| Gaming Zone | Creative Arcade |
+|---|---|
+| <img src="docs/screenshots/08-gaming-zone.png" alt="Gaming Zone screenshot slot" width="100%" /> | <img src="docs/screenshots/09-creative-arcade.png" alt="Creative Arcade screenshot slot" width="100%" /> |
+
+## 6. Art Academy
+
+<p align="center"><img src="docs/screenshots/10-art-academy.png" alt="Art Academy screenshot slot" width="100%" /></p>
+
+## 7. 3D Mini Studios
+
+| 3D Mini Studios | 3D Sculpt Studio |
+|---|---|
+| <img src="docs/screenshots/11-mini-studios.png" alt="3D Mini Studios screenshot slot" width="100%" /> | <img src="docs/screenshots/12-3d-sculpt.png" alt="3D Sculpt Studio screenshot slot" width="100%" /> |
+
+## 8. Community Gallery
+
+| Public gallery | Artwork details |
+|---|---|
+| <img src="docs/screenshots/13-community-gallery.png" alt="Community Gallery screenshot slot" width="100%" /> | <img src="docs/screenshots/14-artwork-detail.png" alt="Artwork detail screenshot slot" width="100%" /> |
+
+## 9. AI Art Assistant
+
+<p align="center"><img src="docs/screenshots/15-ai-assistant.png" alt="AI Art Assistant screenshot slot" width="100%" /></p>
+
+## 10. User account
+
+<p align="center"><img src="docs/screenshots/16-account-profile.png" alt="User account screenshot slot" width="100%" /></p>
+
+## 11. Admin Dashboard and CMS
+
+| Admin Dashboard | Admin CMS |
+|---|---|
+| <img src="docs/screenshots/17-admin-dashboard.png" alt="Admin Dashboard screenshot slot" width="100%" /> | <img src="docs/screenshots/18-admin-cms.png" alt="Admin CMS screenshot slot" width="100%" /> |
+
+## 12. Cloud Sync and Collaboration
+
+| Cloud Sync / Offline | Collaboration |
+|---|---|
+| <img src="docs/screenshots/19-cloud-sync.png" alt="Cloud Sync screenshot slot" width="100%" /> | <img src="docs/screenshots/20-collaboration.png" alt="Collaboration screenshot slot" width="100%" /> |
+
+## 13. Themes and mobile experience
+
+| Night Studio theme | Mobile responsive experience |
+|---|---|
+| <img src="docs/screenshots/21-night-studio.png" alt="Night Studio theme screenshot slot" width="100%" /> | <img src="docs/screenshots/22-mobile-responsive.png" alt="Mobile responsive screenshot slot" width="100%" /> |
+
+---
+
+## Features
+
+### Drawing Studio
+- Layer-aware drawing workspace.
+- 10 pencil tools, 20 brushes, 12 markers and 32 watercolor presets.
+- 30 vector shapes and five gradient modes.
+- Eraser, flood fill, eyedropper, text and colour tools.
+- Undo/redo, autosave, recovery and export options.
+- Desktop and touch-oriented controls.
+
+### Coloring Book
+- 500 SVG colouring templates across 10 categories.
+- Custom pigment colours, tap-to-fill, zoom and pan.
+- Hints, paint-by-number, favourites and search.
+- Browser progress saving and export/print options.
+
+### Gaming Zone
+- Memory Card Match and Color Match Challenge.
+- Creative Arcade with additional challenge experiences.
+- Scoring, difficulty options and local progression features.
+
+### Art Academy
+- Five guided art lessons.
+- Theory, step-by-step practice and quizzes.
+- Local lesson progress and completion feedback.
+
+### 3D Mini Studios
+- 3D primitive objects and scene controls.
+- Object transforms, materials, lighting and background controls.
+- Model import/export and sculpting workspace.
+
+### Community
+- Public artwork gallery and artwork detail pages.
+- Likes, comments, follows and sharing.
+- Weekly contests, voting and report/moderation flows.
+
+### AI Art Assistant
+- Art guidance and colour-palette assistance.
+- Optional provider integration through environment variables.
+- Local fallback guidance when an external AI key is not configured.
+
+### Accounts and Admin
+- Registration, sign-in and profile area.
+- Admin overview and content-management workspace.
+- Role-aware moderation and content tools.
+
+### Cloud, offline and collaboration
+- Cloud-sync and offline-support interfaces.
+- Shared-canvas collaboration features.
+- Optional Redis and other integrations where configured.
+
+## Application routes
+
+| Section | Local route |
+|---|---|
+| Homepage | `/` |
+| Drawing Studio | `/studio` |
+| Coloring Book | `/coloring` |
+| Gaming Zone | `/games` |
+| Creative Arcade | `/games/arcade` |
+| Art Academy | `/academy` |
+| 3D Mini Studios | `/mini-studios` |
+| 3D Sculpt Studio | `/mini-studios/sculpt` |
+| Community Gallery | `/gallery` |
+| Artwork details | `/gallery/[slug]` |
+| AI Art Assistant | `/assistant` |
+| User Account | `/account` |
+| Admin Dashboard | `/admin` |
+| Admin CMS | `/admin/cms` |
+| Cloud Sync | `/sync` |
+| Collaboration | `/collaborate` |
+
+## Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 15, React 19, TypeScript |
+| Styling | Tailwind CSS, custom CSS design tokens |
+| 3D | Three.js, React Three Fiber, Drei |
+| Backend | Node.js, Express, Socket.IO |
+| Database | MongoDB, Mongoose |
+| Validation | Zod |
+| State / browser storage | Local browser storage, IndexedDB features |
+| Quality | Vitest, Playwright, axe-core |
+| Deployment | Docker, Docker Compose, GitHub Actions |
+
+## Run locally
+
+### Requirements
+
+- Node.js **22 or newer**
+- npm **10 or newer**
+- MongoDB local service or MongoDB Atlas URI
+- Git and Visual Studio Code (recommended)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+cd AM-ArtAcademia
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Create your environment file
+
+**Windows PowerShell:**
 
 ```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and check the MongoDB connection:
+
+```env
+NODE_ENV=development
+PORT=4000
+FRONTEND_ORIGIN=http://localhost:3000
+API_INTERNAL_URL=http://localhost:4000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_SOCKET_URL=http://localhost:4000
+MONGODB_URI=mongodb://127.0.0.1:27017/artverse
+```
+
+Keep your real API keys and production secrets private. Never commit `.env`.
+
+### 4. Generate the icon sprite
+
+```bash
+npm run icons:build
+```
+
+### 5. Start the full application
+
+```bash
 npm run dev
+```
+
+Open the web application at [http://localhost:3000](http://localhost:3000). The Express API runs on port `4000`.
+
+## Useful development commands
+
+```bash
+npm run dev
+npm run dev:web
+npm run dev:api
+npm run build
 npm run typecheck
 npm run test
-npm run build
-npm run icons:build
-npm run test:phase2
-npm run test:phase3
-npm run test:phase4
-npm run coloring:verify
-```
-
-## Environment variables
-
-See `.env.example` in the project root. At minimum, configure `MONGODB_URI`. In production, set unique random `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` values (32+ characters), `FRONTEND_ORIGIN`, and `NEXT_PUBLIC_APP_URL`, and serve over HTTPS.
-
-## Authentication notes
-
-- Passwords are hashed with bcrypt (12 rounds).
-- Access tokens expire after 15 minutes; refresh tokens expire after 30 days and rotate on refresh.
-- Both tokens are stored in httpOnly, SameSite=Lax cookies; JavaScript cannot read them.
-- Refresh tokens are hashed in MongoDB and invalidated on logout.
-- Existing MongoDB user records in the `artverse.users` collection are retained; sign in once again after upgrading because the old V6 session cookie is replaced.
-- Auth endpoints are rate-limited; mutating requests are checked against the configured frontend origin.
-- Registration is open by default. Admin role assignment remains a database/admin operation; public self-registration cannot grant elevated roles.
-
-## Existing platform and Phase 2 boundaries
-
-- Email verification, password reset email delivery, Google/Facebook OAuth, parent/teacher controls, push notifications, and cloud profile avatars are not included yet.
-- Phase 1 language switching covers the global shell, landing page, account and profile screens. Legacy module content remains in its existing language until those modules are upgraded in their respective phases.
-- The original Phase 1 3D hero palette was only a showcase; Phase 4 adds the interactive 3D Mini Studio workbench.
-- Performance budgets and the complete WCAG/browser/device audit are reserved for the final quality phase. Do not treat this phase as production-certified.
-- IndexedDB autosave is local to the current browser profile/device; it is not cloud sync.
-- The account-save action uses the existing project API and requires a valid signed-in session plus a working database.
-- SVG exports keep vector shape objects editable as SVG elements; brush/text/sticker paint is embedded as a raster image layer.
-- Fill operates on the selected raster layer. The Phase 5 symmetry workbench and browser session recorder are available alongside the main layered Drawing Studio; advanced selection/transform/crop and a full accelerated time-lapse editor remain outside this delivery.
-- Full Next.js production build, real-browser E2E, Lighthouse and desktop/mobile screenshots could not be completed in this environment because npm registry DNS requests failed (`EAI_AGAIN`). Run the commands above after dependencies install successfully; see `PHASE-2-REPORT.md` for the exact verification record.
-
-
-## Phase 3 — Coloring Book, Gaming Zone and Art Academy
-
-- Coloring Book originally shipped with 50 generated SVG pages; Phase 5 expands the library to 500 unique pages across 10 categories. Each template has individually addressable closed fill regions, searchable categories, favourites, daily page selection, paint-by-number, hints, zoom/pan, undo/redo, browser autosave, PNG/SVG/PDF export and print styling.
-- Template pipeline: `npm run coloring:generate` regenerates the SVG assets and JSON manifest; `npm run coloring:verify` checks uniqueness, category distribution, closed fill regions, metadata consistency and file-size limits.
-- Gaming Zone includes Memory Card Match and Colour Match Challenge with three difficulty settings, timer, pause, optional sound, scoring, local XP/levels/coins, daily challenge marker, streaks and achievement badges.
-- Art Academy includes five guided lessons with theory, steps, interactive canvas practice, automatic practice criteria, three-question quizzes, completion badges and local progress saving.
-- Game and lesson progress, favourites and colouring progress are stored locally in the current browser profile. This phase does not add cloud leaderboards, friend rankings, multiplayer, AI assistance or upload-to-colouring edge conversion; those remain later-phase work.
-
-### Phase 3 verification
-
-```powershell
-npm run test:phase2
-npm run test:phase3
-```
-
-`test:phase3` now validates 500 unique SVG files, 10 categories with 50 templates each, closed fill regions, region metadata and the presence of the interactive module flows. It is a project-level structural verification, not a substitute for browser/device E2E testing.
-
-
-### Phase 4 additions
-
-- **3D Mini Studios:** client-only React Three Fiber workbench with box, sphere, cylinder, cone and torus primitives; selectable objects; move/rotate/scale gizmos; orbit camera controls; lighting and background controls; roughness/metalness/colour editing; three starter model presets; GLB/OBJ import; GLB/OBJ export; turntable preview; PNG viewport snapshot. The 3D engine is dynamically loaded so it does not block the landing page.
-- **Community Gallery:** signed-in artists can publish saved Drawing Studio projects; public masonry-style gallery with search and recent/popular sorting; shareable artwork detail pages; dynamic Open Graph artwork cards; likes, comments, artist follows and reports.
-- **Weekly contests:** admin-created contest windows, public entries, owner-only entry submission and one vote per signed-in user per contest.
-- **Basic admin workspace:** database-role protected overview, recent user management, admin-only role changes, artwork moderation (active/hidden/removed), and content visibility controls for colouring templates and Art Academy lessons. Moderators can moderate content but cannot change account roles.
-- New MongoDB collections: `artworks`, `follows`, `contests`, and `content_overrides`. Existing user and project collections are retained.
-
-### Phase 4 verification and boundaries
-
-Run:
-
-```powershell
-npm run test:phase2
-npm run test:phase3
-npm run test:phase4
-npm run typecheck
-npm run build
-```
-
-The Phase 4 structural verifier checks route/module presence, security guards, content controls and the Phase 2/3 regression scripts. Full Next.js typecheck, production build, MongoDB-backed API tests, real-browser E2E, GLB/OBJ round-trip checks, Lighthouse and mobile screenshots still require dependency installation and a running MongoDB/browser environment. In this build environment, npm registry access failed with `EAI_AGAIN`, so those runtime checks have not been claimed as passed.
-
-### Phase 4 notes
-
-- Gallery publishing uses a saved project from the signed-in account. Drawing Studio's existing Account save action must be used first. Projects with a Cloudinary image URL or a stored canvas data URL can be published.
-- Cloudinary image URLs are restricted to `res.cloudinary.com` when publishing to avoid arbitrary remote image embedding.
-- Gallery likes, follows, comments, reports, contests and content overrides are database-backed and require MongoDB.
-- The 3D editor stores its working scene in the current browser session. Export GLB/OBJ or a PNG snapshot to keep a copy; cloud scene saving is not included in Phase 4.
-- GLB and OBJ import/export are supported. GLTF files with external asset references are not accepted by the import control; use a self-contained GLB instead.
-- Phase 5 adds the Digital Clay sculpt/texture workbench, 25-game arcade, 500 coloring templates, AI assistant, CMS, cloud sync/conflict controls, offline queue and Socket.IO collaborative rooms.
-
-
-## Phase 5 — Advanced studio, AI, arcade, collaboration and cloud
-
-- **500 Coloring Book templates:** 10 categories with 50 unique SVG pages each. Each generated page contains independently fillable closed regions and metadata. Run `npm run coloring:generate` (or `npm run coloring:generate:phase5`) to regenerate the expanded library.
-- **25 Creative Arcade challenges:** hue and shade matching, pigment outlier, shape counting, pattern completion, mirror and symmetry recognition, temperature and harmony, contrast, grid recall, composition, gradient, colour mixing, value, saturation, rotation, brush choice, negative space, visual difference, pigment knowledge and shadow study. Each game has 10 interactive rounds, scoring, pause/sound controls, local XP/level/coin/streak progression and best-score storage. Signed-in scores can be submitted to daily, weekly and all-time leaderboards; Redis sorted sets are used when configured, with MongoDB aggregation fallback.
-- **Advanced Drawing workbench:** 2-way, 4-fold, 8-fold and 12-way radial symmetry guides, brush controls, PNG export and browser MediaRecorder session capture. The recorder exports the format supported by the browser (normally WebM; MP4 only where supported). It is a real-time canvas session recording, not an accelerated time-lapse renderer. The original multilayer Drawing Studio remains intact.
-- **3D Digital Clay Studio:** high-resolution sphere sculpting with grab, smooth, inflate, pinch, flatten and mask brushes, plus UV texture painting and viewport PNG export. The sculpt workbench is browser-session based; persistent sculpt project storage and a full undo stack are not included yet.
-- **AI Art Assistant:** palette generation, lesson help, drawing feedback and prompt-to-coloring-page tasks. It requires a signed-in account and is limited to 20 requests per user per UTC day. If `OPENAI_API_KEY` is not configured, the assistant uses explicit local fallback guidance/palettes and a generic printable line-art page. AI SVG output is sanitized before it is returned.
-- **Studio CMS:** protected CRUD workspace for lesson, template, game and badge records with draft/published/archived states, tags and JSON content bodies. Admins can delete; instructors are restricted to lesson entries. These CMS records are stored in MongoDB; the existing built-in lesson/template catalogues are not automatically replaced by CMS records in this delivery.
-- **Cloud sync and offline:** authenticated cloud project listing, local Drawing Studio upload, version-based conflict detection, overwrite/use-cloud/keep-both resolution, an IndexedDB offline upload queue, service-worker shell caching and an offline fallback page. Offline support depends on pages/assets having been visited and cached once.
-- **Live collaboration:** authenticated Socket.IO rooms for shared canvas strokes, room presence, clear events and a simple multiplayer pigment duel. Set `NEXT_PUBLIC_SOCKET_URL` to the backend URL.
-
-### Phase 5 setup and verification
-
-Install dependencies from the project root (Socket.IO packages are new in this phase), configure MongoDB, then run:
-
-```powershell
-npm install
-npm run coloring:generate:phase5
-npm run test:phase5
-npm run typecheck
-npm run build
-npm run dev
-```
-
-Optional AI configuration: set `OPENAI_API_KEY` and `OPENAI_MODEL` in the root `.env`. Live collaboration uses the authenticated `am_access` cookie and the Express Socket.IO server on port 4000. For browser testing from a different host, set `NEXT_PUBLIC_SOCKET_URL` to the reachable backend URL and add the frontend origin to `FRONTEND_ORIGIN`.
-
-### Phase 5 verification boundaries
-
-The Phase 5 verifier checks source structure, the 500-template catalogue, the 25-game definitions, CMS/API presence, offline queue/service worker, cloud conflict paths, sculpt controls and Socket.IO event validation, and it runs the Phase 2–4 structural regression scripts. Full dependency-backed TypeScript checking, production build, live MongoDB integration, AI-provider calls, two-browser Socket.IO tests, WebGL sculpt interaction, offline device tests, mobile screenshots and Lighthouse are not claimed as passed in this packaging environment. Run them on a Windows/macOS/Linux machine after `npm install` with MongoDB and optional Redis/OpenAI configuration.
-
-
-## Phase 6 — Final quality, security and deployment
-
-- Production Docker image and Docker Compose services for Next.js, Express/Socket.IO, MongoDB 7 with root authentication and Redis 7.
-- GitHub Actions CI workflow for structural regressions, unit tests, TypeScript, production build, JavaScript budget and Chromium desktop/mobile browser tests.
-- Playwright E2E coverage for primary module routes, keyboard skip navigation, mobile overflow and axe-core WCAG 2.1 A/AA smoke checks.
-- Landing-page initial JavaScript gzip budget checker (150 KB target) using the Next.js build manifest.
-- Security response headers, API rate limiting, Socket.IO event rate limits and room-membership validation, graceful backend shutdown.
-- Accessibility skip link, single main landmark, focus-visible styling and reduced-motion support.
-- Updated SEO sitemap/robots rules and production deployment/troubleshooting documentation.
-
-### Final release commands
-
-```powershell
-npm install
-npm run icons:build
 npm run test:structural
-npm run test:all
-npm run typecheck
-npm run build
-npm run test:performance
-npx playwright install chromium
+npm run test:phase2
+npm run test:phase3
+npm run test:phase4
+npm run test:phase5
+npm run test:phase6
+npm run test:ui-fixes
+npm run coloring:verify
 npm run test:e2e
+npm run test:a11y
+npm run test:ci
 ```
 
-For the complete CI sequence use `npm run test:ci`. On Windows, `VERIFY-FINAL-WINDOWS.bat` runs the same release checks after Playwright Chromium has been installed. For container deployment see [`DEPLOYMENT.md`](./DEPLOYMENT.md) and run `docker compose up -d --build` after configuring a `.env` file with unique production JWT secrets.
+## Project structure
 
-### Phase 6 verification boundary
+```text
+AM-ArtAcademia/
+├── frontend/
+│   ├── app/                 # Next.js routes and API handlers
+│   ├── components/          # UI, drawing and 3D components
+│   ├── lib/                 # Drawing, games, auth and data helpers
+│   └── public/              # Brand, icons, PWA and colouring assets
+├── backend/                 # Express API, auth and Socket.IO
+├── shared/                  # Shared TypeScript types and Zod schemas
+├── scripts/                 # Build and verification scripts
+├── docs/
+│   ├── screenshots/         # GitHub README screenshot gallery
+│   └── TECHNICAL-README.md  # Detailed technical notes
+├── .env.example
+├── docker-compose.yml
+├── package.json
+└── README.md
+```
 
-The source package includes all six phase reports and the final quality tooling. In the packaging environment the npm registry request timed out, so dependency-backed unit tests, full semantic typecheck, Next.js production build, Playwright/axe browser tests, measured production bundle budget, live MongoDB/Redis checks and Docker build were not executed. The earlier Phase 2–5 structural regression scripts did pass. Do not treat the package as production-certified until the included CI workflow completes successfully on a network-enabled machine. See [`PHASE-6-REPORT.md`](./PHASE-6-REPORT.md) for the exact test status.
+## Add your own website screenshots to GitHub
 
+The gallery already has named screenshot files in `docs/screenshots/`. These are labelled placeholders, not screenshots of the running website.
 
-## VS Code quick start (Bangla)
+1. Run the website locally and open the page you want to capture.
+2. Take a clean screenshot (desktop screenshots are best at **1280 × 720** or wider).
+3. Save it using the exact filename shown in the gallery, for example `01-home-hero.png`.
+4. Replace the matching placeholder image in `docs/screenshots/`.
+5. Commit and push the updated image to GitHub.
 
-Open `AM-ArtAcademia.code-workspace` in Visual Studio Code. Follow [`VS-CODE-START-HERE-BN.md`](./VS-CODE-START-HERE-BN.md) for first-time setup, integrated tasks, MongoDB configuration and debugging.
+```bash
+git add README.md docs/screenshots
+git commit -m "docs: add AM ArtAcademia website screenshots"
+git push
+```
 
-## V6.1 UI fixes
+See [`docs/SCREENSHOT-GUIDE-BN.md`](docs/SCREENSHOT-GUIDE-BN.md) for the Bengali step-by-step guide and complete screenshot filename list.
 
-The header uses a compact six-module navigation with a More menu for Home, AI Art Assistant, Collaboration and Cloud Sync. The Coloring Book supports saved custom pigments, lazy thumbnail pagination (24 initial cards), a separately cached 500-template manifest, and cached SVG loads. See `UI-FIXES.md` and run `npm run test:ui-fixes` to verify these changes.
+## Verification status
+
+The project includes structural regression scripts, TypeScript checks, production build scripts, Playwright tests, accessibility smoke checks and a GitHub Actions workflow.
+
+**Important:** Source-level and structural checks have passed in the packaging environment, but a complete production certification has not been claimed. Dependency installation, full semantic type-checking, Next.js production build, browser E2E, Lighthouse and live MongoDB/Redis integration still need to be run in an environment with working npm access and the required services.
+
+See [`PHASE-6-REPORT.md`](PHASE-6-REPORT.md), [`DEPLOYMENT.md`](DEPLOYMENT.md) and [`docs/TECHNICAL-README.md`](docs/TECHNICAL-README.md).
+
+---
+
+<p align="center">Made with creativity, code and a little pigment dust.<br /><strong>AM ArtAcademia — The Paper & Ink Studio</strong></p>
