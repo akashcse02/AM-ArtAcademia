@@ -1,0 +1,47 @@
+{
+  "name": "am-art-academia-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup-local.mjs",
+    "dev": "concurrently -k -n API,WEB -c yellow,cyan \"npm run dev --workspace @am/backend\" \"npm run dev --workspace @am/frontend\"",
+    "dev:web": "npm run build --workspace @am/shared && npm run dev --workspace @am/frontend",
+    "dev:api": "npm run build --workspace @am/shared && npm run dev --workspace @am/backend",
+    "build": "npm run build --workspace @am/shared && npm run build --workspace @am/backend && npm run build --workspace @am/frontend",
+    "typecheck": "npm run build --workspace @am/shared && npm run typecheck --workspace @am/backend && npm run typecheck --workspace @am/frontend",
+    "test": "npm run test --workspace @am/shared && npm run test --workspace @am/backend",
+    "icons:build": "node scripts/generate-icon-sprite.mjs",
+    "start": "concurrently -k -n API,WEB -c yellow,cyan \"npm run start --workspace @am/backend\" \"npm run start --workspace @am/frontend\"",
+    "predev": "npm run build --workspace @am/shared",
+    "test:phase2": "node scripts/verify-phase2.mjs",
+    "coloring:generate": "node scripts/generate-phase5-templates.mjs",
+    "coloring:verify": "node scripts/verify-phase3.mjs",
+    "test:phase3": "node scripts/verify-phase3.mjs",
+    "test:all": "npm run test && npm run test:structural",
+    "test:phase4": "node scripts/verify-phase4.mjs",
+    "coloring:generate:phase5": "node scripts/generate-phase5-templates.mjs",
+    "test:phase5": "node scripts/verify-phase5.mjs",
+    "test:phase6": "node scripts/verify-phase6.mjs",
+    "test:ui-fixes": "node scripts/verify-ui-fixes.mjs",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:performance": "node scripts/check-performance-budget.mjs",
+    "test:ci": "npm run test:all && npm run typecheck && npm run build && npm run test:performance && npm run test:e2e",
+    "test:structural": "npm run test:phase2 && npm run test:phase3 && npm run test:phase4 && npm run test:phase5 && npm run test:phase6 && npm run test:ui-fixes"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.2",
+    "@playwright/test": "^1.56.1",
+    "@axe-core/playwright": "^4.10.2"
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  }
+}

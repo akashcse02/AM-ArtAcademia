@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F6F0E4"/>
+  <path d="M0 0H1200V630H0Z" fill="url(#paper)"/>
+  <circle cx="1010" cy="112" r="250" fill="#E8DCC7" opacity=".65"/>
+  <circle cx="1070" cy="540" r="290" fill="#E7C7B5" opacity=".38"/>
+  <path d="M88 510 C180 420 160 265 254 255 C345 245 300 430 382 430 C465 430 462 205 545 205 C620 205 585 430 676 430 C738 430 790 350 850 280" stroke="#C85B3D" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+  <path d="M850 280 L907 214 L894 313 Z" fill="#292720"/>
+  <text x="86" y="126" fill="#777166" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">THE PAPER &amp; INK STUDIO</text>
+  <text x="84" y="238" fill="#292720" font-family="Georgia,serif" font-size="82" font-weight="700">AM ArtAcademia</text>
+  <text x="88" y="310" fill="#5E594F" font-family="Arial,sans-serif" font-size="31">Draw · Colour · Learn · Play</text>
+  <g transform="translate(900 150) rotate(-8)">
+    <rect width="210" height="280" rx="18" fill="#FFFCF5" stroke="#D8CEBE" stroke-width="2"/>
+    <path d="M40 205 C66 144 74 81 104 83 C130 85 119 166 143 164 C163 163 166 101 185 96" stroke="#55725A" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <circle cx="55" cy="46" r="13" fill="#C85B3D"/><circle cx="93" cy="46" r="13" fill="#D5A441"/><circle cx="131" cy="46" r="13" fill="#55725A"/><circle cx="169" cy="46" r="13" fill="#4F6C8B"/>
+  </g>
+  <defs><linearGradient id="paper" x1="120" y1="30" x2="1090" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#F6F0E4"/><stop offset="1" stop-color="#F0E6D7"/></linearGradient></defs>
+</svg>

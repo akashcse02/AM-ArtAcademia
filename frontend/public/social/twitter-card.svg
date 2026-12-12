@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <rect width="1200" height="600" fill="#F6F0E4"/>
+  <path d="M80 470 C155 375 162 220 245 215 C321 211 296 389 370 389 C450 389 455 177 530 176 C610 175 585 386 667 386 C740 386 780 315 835 250" fill="none" stroke="#C85B3D" stroke-width="13" stroke-linecap="round"/>
+  <path d="M835 250 L895 185 L879 283 Z" fill="#292720"/>
+  <text x="80" y="128" fill="#777166" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">THE PAPER &amp; INK STUDIO</text>
+  <text x="80" y="225" fill="#292720" font-family="Georgia,serif" font-size="82" font-weight="700">AM ArtAcademia</text>
+  <text x="84" y="292" fill="#5E594F" font-family="Arial,sans-serif" font-size="30">Draw · Colour · Learn · Play</text>
+  <circle cx="1030" cy="200" r="115" fill="#E8DCC7"/><circle cx="990" cy="165" r="21" fill="#C85B3D"/><circle cx="1050" cy="165" r="21" fill="#D5A441"/><circle cx="1110" cy="165" r="21" fill="#55725A"/>
+</svg>

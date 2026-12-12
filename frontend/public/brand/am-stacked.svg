@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none">
+  <g transform="translate(65 12) scale(1.1)">
+    <path d="M10 60 C17 43 27 14 35 13 C43 12 39 48 45 50 C52 53 59 16 67 15 C75 14 69 53 77 54 C84 55 91 42 99 30" stroke="#C85B3D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M96 30 L105 19 L103 35 Z" fill="#292720"/>
+    <path d="M17 8 C17 8 12 14 12 18 A5 5 0 0 0 22 18 C22 14 17 8 17 8Z" fill="#D5A441"/>
+  </g>
+  <text x="120" y="139" text-anchor="middle" fill="#292720" font-family="Georgia,serif" font-size="31" font-weight="700">AM</text>
+  <text x="120" y="166" text-anchor="middle" fill="#292720" font-family="Arial,sans-serif" font-size="19" font-weight="500">ArtAcademia</text>
+  <text x="120" y="188" text-anchor="middle" fill="#777166" font-family="Arial,sans-serif" font-size="8" letter-spacing="2.3">THE PAPER &amp; INK STUDIO</text>
+</svg>

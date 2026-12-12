@@ -1,0 +1,36 @@
+export const messages = {
+  bn: {
+    navHome: 'হোম', navDrawing: 'ড্রয়িং স্টুডিও', navColoring: 'কালারিং বুক', navGames: 'গেমিং জোন', navAcademy: 'আর্ট একাডেমি', nav3d: 'থ্রিডি স্টুডিও', navGallery: 'কমিউনিটি গ্যালারি', navAssistant: 'AI আর্ট সহকারী', navCollaborate: 'একসাথে আঁকো',
+    account: 'আমার অ্যাকাউন্ট', signIn: 'সাইন ইন', startCreating: 'আঁকা শুরু করুন', themePaper: 'ডে স্টুডিও', themeNight: 'নাইট স্টুডিও',
+    eyebrow: 'তোমার নিজের ছোট্ট আর্ট স্টুডিও', heroTitle: 'ভাবনাকে রঙে মাখাও।', heroLead: 'আঁকো, রঙ করো, শিখো আর খেলো—সবকিছুর জন্য একটিই সৃজনশীল জায়গা।',
+    heroPrimary: 'ড্রয়িং স্টুডিও খোলো', heroSecondary: 'স্টুডিও ঘুরে দেখো', heroNote: 'প্রতিটি নতুন আইডিয়ার জন্য একটু জায়গা।',
+    spacesEyebrow: 'তোমার সৃজনের জায়গা', spacesTitle: 'আজ কী বানাতে ইচ্ছে করছে?', spacesNote: 'একটি স্টুডিও বেছে নাও',
+    drawingTitle: 'ড্রয়িং স্টুডিও', drawingDesc: 'পেন্সিল, ব্রাশ আর রঙ নিয়ে নিজের মতো আঁকো।', coloringTitle: 'কালারিং বুক', coloringDesc: 'লাইন আর্টে রঙ ভরো, নিজের রঙের গল্প বানাও।',
+    gamesTitle: 'গেমিং জোন', gamesDesc: 'মজার ছোট গেমে চোখ ও রঙ চেনার দক্ষতা বাড়াও।', academyTitle: 'আর্ট একাডেমি', academyDesc: 'ধাপে ধাপে শিখে নিজের আঁকার দক্ষতা গড়ে তোলো।',
+    threeTitle: 'থ্রিডি মিনি স্টুডিও', threeDesc: 'আকার, আলো আর ম্যাটেরিয়াল নিয়ে থ্রিডি জগৎ দেখো।',
+    madeFor: 'কৌতূহলী মন আর সৃজনশীল হাতের জন্য তৈরি', footerLine: 'একটু কাগজ, কিছু রঙ, আর অনেক কল্পনা।',
+    accountTitle: 'তোমার স্টুডিও অ্যাকাউন্ট', accountSubtitle: 'তোমার কাজ ও শেখার অগ্রগতি এক জায়গায় রাখো।', createAccount: 'নতুন অ্যাকাউন্ট', welcomeBack: 'আবার স্বাগতম',
+    name: 'তোমার নাম', email: 'ইমেইল ঠিকানা', password: 'পাসওয়ার্ড', confirmPassword: 'পাসওয়ার্ড নিশ্চিত করো', passwordHint: 'কমপক্ষে ৮ অক্ষর',
+    create: 'অ্যাকাউন্ট তৈরি করো', signInAction: 'সাইন ইন করো', switchToLogin: 'আগে থেকেই অ্যাকাউন্ট আছে?', switchToRegister: 'নতুন এখানে?',
+    profile: 'প্রোফাইল', savedWork: 'সেভ করা কাজ', progress: 'শেখার অগ্রগতি', accountSettings: 'অ্যাকাউন্ট সেটিংস', saveChanges: 'পরিবর্তন সংরক্ষণ', signOut: 'সাইন আউট',
+    loading: 'স্টুডিওর দরজা খোলা হচ্ছে…', saving: 'সংরক্ষণ হচ্ছে…', saved: 'পরিবর্তন সংরক্ষিত হয়েছে।',
+  },
+  en: {
+    navHome: 'Home', navDrawing: 'Drawing Studio', navColoring: 'Coloring Book', navGames: 'Gaming Zone', navAcademy: 'Art Academy', nav3d: '3D Mini Studios', navGallery: 'Community Gallery', navAssistant: 'AI Art Assistant', navCollaborate: 'Collaborate',
+    account: 'My account', signIn: 'Sign in', startCreating: 'Start creating', themePaper: 'Day Studio', themeNight: 'Night Studio',
+    eyebrow: 'YOUR OWN LITTLE ART STUDIO', heroTitle: 'Give your ideas colour.', heroLead: 'Draw, colour, learn and play — one creative place for all the ways you imagine.',
+    heroPrimary: 'Open drawing studio', heroSecondary: 'Explore the studio', heroNote: 'A little room for every new idea.',
+    spacesEyebrow: 'YOUR CREATIVE SPACES', spacesTitle: 'What would you like to make today?', spacesNote: 'Choose a studio',
+    drawingTitle: 'Drawing Studio', drawingDesc: 'Make your mark with pencils, brushes and pigment.', coloringTitle: 'Coloring Book', coloringDesc: 'Fill line art with colour and make it your own.',
+    gamesTitle: 'Gaming Zone', gamesDesc: 'Sharpen your eye with playful colour and memory games.', academyTitle: 'Art Academy', academyDesc: 'Build your skills with guided, step-by-step lessons.',
+    threeTitle: '3D Mini Studios', threeDesc: 'Explore shape, light and materials in a small 3D world.',
+    madeFor: 'Made for curious minds and creative hands', footerLine: 'A little paper, a few pigments, and plenty of imagination.',
+    accountTitle: 'Your studio account', accountSubtitle: 'Keep your work and learning progress in one place.', createAccount: 'Create account', welcomeBack: 'Welcome back',
+    name: 'Your name', email: 'Email address', password: 'Password', confirmPassword: 'Confirm password', passwordHint: 'At least 8 characters',
+    create: 'Create account', signInAction: 'Sign in', switchToLogin: 'Already have an account?', switchToRegister: 'New around here?',
+    profile: 'Profile', savedWork: 'Saved work', progress: 'Learning progress', accountSettings: 'Account settings', saveChanges: 'Save changes', signOut: 'Sign out',
+    loading: 'Opening the studio door…', saving: 'Saving…', saved: 'Your changes have been saved.',
+  },
+} as const;
+
+export type MessageKey = keyof typeof messages.en;

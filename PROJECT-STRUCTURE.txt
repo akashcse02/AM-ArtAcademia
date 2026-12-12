@@ -1,0 +1,11 @@
+AM-ArtAcademia/
+  frontend/       Next.js App Router, Drawing Studio, Coloring Book, Games, Academy, 3D Mini Studios, Gallery and Admin
+  backend/        Express API, authentication and security middleware
+  shared/         Shared TypeScript types and Zod schemas
+  scripts/        Icon build and Phase 2/3/4 verification scripts
+  .env.example    Development environment template
+  README.md       Setup, commands, feature and phase notes
+  PHASE-1-REPORT.md
+  PHASE-2-REPORT.md
+  PHASE-3-REPORT.md
+  PHASE-4-REPORT.md
