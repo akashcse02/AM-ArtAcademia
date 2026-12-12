@@ -52,7 +52,7 @@ The project is organised as a TypeScript monorepo:
 
 | Desktop navigation | Mobile navigation |
 |---|---|
-| <img src="docs/screenshots/03-navigation-desktop.png" alt="Desktop navigation screenshot slot" width="100%" /> | <img src="docs/screenshots/04-navigation-mobile.png" alt="Mobile navigation screenshot slot" width="100%" /> |
+| <img src="Screenshot 2026-12-13 013707.png" alt="Desktop navigation screenshot slot" width="100%" /> | <img src="Screenshot 2026-12-13 013744.png" alt="Mobile navigation screenshot slot" width="100%" /> |
 
 ## 3. Drawing Studio
 
@@ -68,7 +68,7 @@ The project is organised as a TypeScript monorepo:
 
 | Gaming Zone | Creative Arcade |
 |---|---|
-| <img src="docs/screenshots/08-gaming-zone.png" alt="Gaming Zone screenshot slot" width="100%" /> | <img src="docs/screenshots/09-creative-arcade.png" alt="Creative Arcade screenshot slot" width="100%" /> |
+| <img src="Screenshot 2026-12-13 014338.png" alt="Gaming Zone screenshot slot" width="100%" /> | <img src="Screenshot 2026-12-13 014427.png" alt="Creative Arcade screenshot slot" width="100%" /> |
 
 ## 6. Art Academy
 
@@ -84,7 +84,7 @@ The project is organised as a TypeScript monorepo:
 
 | Public gallery | Artwork details |
 |---|---|
-| <img src="docs/screenshots/13-community-gallery.png" alt="Community Gallery screenshot slot" width="100%" /> | <img src="docs/screenshots/14-artwork-detail.png" alt="Artwork detail screenshot slot" width="100%" /> |
+| <img src="Screenshot 2026-12-13 014607.png" alt="Community Gallery screenshot slot" width="100%" /> | <img src="docs/screenshots/14-artwork-detail.png" alt="Artwork detail screenshot slot" width="100%" /> |
 
 ## 9. AI Art Assistant
 
