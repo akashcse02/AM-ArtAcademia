@@ -45,8 +45,8 @@ The project is organised as a TypeScript monorepo:
 
 ## 1. Homepage
 
-<p align="center"><img src="docs/screenshots/01-home-hero.png" alt="Homepage hero screenshot slot" width="100%" /></p>
-<p align="center"><img src="docs/screenshots/02-home-full-page.png" alt="Full homepage screenshot slot" width="100%" /></p>
+<p align="center"><img src="Screenshot 2026-12-13 011317.png" alt="Homepage hero screenshot slot" width="100%" /></p>
+<p align="center"><img src="Screenshot 2026-12-13 011330.png" alt="Full homepage screenshot slot" width="100%" /></p>
 
 ## 2. Navigation and responsive layout
 
@@ -56,13 +56,13 @@ The project is organised as a TypeScript monorepo:
 
 ## 3. Drawing Studio
 
-<p align="center"><img src="docs/screenshots/05-drawing-studio.png" alt="Drawing Studio screenshot slot" width="100%" /></p>
+<p align="center"><img src="Screenshot 2026-12-13 011534.png" alt="Drawing Studio screenshot slot" width="100%" /></p>
 
 ## 4. Coloring Book
 
 | Coloring Book workspace | Pigment palette and custom colour |
 |---|---|
-| <img src="docs/screenshots/06-coloring-book.png" alt="Coloring Book screenshot slot" width="100%" /> | <img src="docs/screenshots/07-coloring-palette.png" alt="Coloring palette screenshot slot" width="100%" /> |
+| <img src="Screenshot 2026-12-13 011643.png" alt="Coloring Book screenshot slot" width="100%" /> | <img src="docs/screenshots/07-coloring-palette.png" alt="Coloring palette screenshot slot" width="100%" /> |
 
 ## 5. Gaming Zone and Creative Arcade
 
@@ -78,7 +78,7 @@ The project is organised as a TypeScript monorepo:
 
 | 3D Mini Studios | 3D Sculpt Studio |
 |---|---|
-| <img src="docs/screenshots/11-mini-studios.png" alt="3D Mini Studios screenshot slot" width="100%" /> | <img src="docs/screenshots/12-3d-sculpt.png" alt="3D Sculpt Studio screenshot slot" width="100%" /> |
+| <img src="Screenshot 2026-12-13 011841.png" alt="3D Mini Studios screenshot slot" width="100%" /> | <img src="docs/screenshots/12-3d-sculpt.png" alt="3D Sculpt Studio screenshot slot" width="100%" /> |
 
 ## 8. Community Gallery
 
